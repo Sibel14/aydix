@@ -2,31 +2,38 @@
 <html lang="tr">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aydix — Yapay zekâ destekli aydınlatma asistanı</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Aydix — Işığı doğru planlayın</title>
     <meta
       name="description"
-      content="Aydix, mekânınızın fotoğrafından mevcut ışığı analiz eder; doğru lux, Kelvin, CRI, armatür ve adaptörü hesaplayıp önerir. Önerinin mekânınızda nasıl görüneceğini de gösterir."
+      content="Aydix, mekânınızın fotoğrafından mevcut ışığı analiz eder; doğru lux, Kelvin, CRI, armatür ve adaptörü saniyeler içinde hesaplar, önerinin mekânınızda nasıl görüneceğini gösterir."
     />
     <meta name="theme-color" content="#10141D" />
+    <link rel="canonical" href="https://aydix.tr/" />
     <meta property="og:title" content="Aydix — Doğru ışığı tahmin etmeyin, hesaplayın" />
     <meta
       property="og:description"
-      content="Fotoğrafını çek, ölçüleri gir; Aydix doğru ışığı, ürünü ve adaptörü hesaplasın."
+      content="Fotoğrafını çek, ölçüleri gir; Aydix doğru ışığı, ürünü ve adaptörü saniyeler içinde hesaplasın."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aydix.tr/" />
+    <meta property="og:image" content="https://aydix.tr/kare-izgara.webp" />
     <meta property="og:locale" content="tr_TR" />
     <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="preload" as="image" href="kare-izgara.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="stil.css" />
+    <script>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <header class="ust">
+    <a class="atla" href="#icerik">İçeriğe geç</a>
+
+    <header class="ust" id="ust">
       <div class="kap ust-ic">
         <a class="logo" href="#" aria-label="Aydix ana sayfa">
           <svg viewBox="0 0 320 120" aria-hidden="true">
@@ -36,6 +43,7 @@
         </a>
         <nav class="menu" aria-label="Sayfa bölümleri">
           <a href="#nasil">Nasıl çalışır</a>
+          <a href="#hesap">Hesap</a>
           <a href="#ozellikler">Özellikler</a>
           <a href="#planlar">Planlar</a>
           <a href="#sss">SSS</a>
@@ -44,140 +52,207 @@
       </div>
     </header>
 
-    <main>
-      <!-- Kahraman: koyu sahne (Kelvin gradyanı yalnız koyu zeminde) -->
-      <section class="sahne kahraman">
+    <main id="icerik">
+      <!-- ───────── KAHRAMAN: film telefonun içinde ───────── -->
+      <section class="kahraman" aria-labelledby="kahraman-baslik">
+        <div class="kahraman-ortam" aria-hidden="true">
+          <img src="kare-izgara.webp" alt="" />
+        </div>
+        <div class="kahraman-isik" aria-hidden="true"></div>
+        <div class="gren" aria-hidden="true"></div>
+
         <div class="kap kahraman-ic">
           <div class="kahraman-metin">
-            <p class="rozet">Yapay zekâ destekli aydınlatma asistanı</p>
-            <h1>Doğru ışığı tahmin etmeyin, <span class="vurgu">hesaplayın.</span></h1>
-            <p class="giris">
-              Mekânınızın fotoğrafını çekin, ölçüleri girin. Aydix mevcut ışığı
-              analiz eder; doğru <strong>lux</strong>, <strong>Kelvin</strong>,
-              <strong>CRI</strong>, armatür ve adaptörü hesaplayıp önerir —
-              önerinin mekânınızda nasıl görüneceğini de gösterir.
+            <p class="ust-etiket belir">YAPAY ZEKÂ DESTEKLİ AYDINLATMA ASİSTANI</p>
+            <h1 id="kahraman-baslik" class="belir">
+              Işığı tahmin etmeyin.<br />
+              <span class="parilti">Hesaplayın.</span>
+            </h1>
+            <p class="giris belir">
+              Mekânın fotoğrafını çekin, ölçüleri girin. Aydix mevcut ışığı analiz
+              eder; doğru <b>lux</b>, <b>Kelvin</b>, <b>CRI</b>, armatür ve
+              adaptörü saniyeler içinde hesaplar — sonucun mekânınızda nasıl
+              görüneceğini de gösterir.
             </p>
-            <div class="eylemler">
+            <div class="eylemler belir">
               <a class="dugme" href="#indir">Hemen indir</a>
-              <a class="dugme dugme-hayalet" href="#nasil">Nasıl çalışır?</a>
+              <button class="dugme dugme-hayalet" type="button" data-film-ac>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+                Filmi izle
+              </button>
             </div>
-            <div class="kelvin-cizgi" aria-hidden="true"></div>
-            <p class="kelvin-etiket" aria-hidden="true">
-              <span>2700K</span><span>3000K</span><span>4000K</span><span>5000K</span><span>6500K</span>
+            <div class="kelvin-olcek belir" aria-hidden="true">
+              <div class="kelvin-cizgi"><i></i></div>
+              <p><span>2.700K</span><span>3.000K</span><span>4.000K</span><span>5.000K</span><span>6.500K</span></p>
+            </div>
+          </div>
+
+          <div class="telefon-sahne belir">
+            <div class="telefon-hale" aria-hidden="true"></div>
+            <div class="telefon">
+              <div class="telefon-ekran">
+                <video
+                  id="tanitim"
+                  class="telefon-video"
+                  src="aydix-tanitim.mp4"
+                  poster="kare-izgara.webp"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="Aydix tanıtım filmi"
+                ></video>
+                <span class="telefon-centik" aria-hidden="true"></span>
+              </div>
+              <button class="ses-dugmesi" type="button" id="ses" aria-pressed="false">
+                <svg class="ses-kapali" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9h4l5-4v14l-5-4H4z" /><path d="m17 9 5 6m0-6-5 6" />
+                </svg>
+                <svg class="ses-acik" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" />
+                </svg>
+                <span class="ses-metin">Sesi aç</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <a class="kaydir-ipucu" href="#serit" aria-label="Aşağı kaydırın"><span></span></a>
+      </section>
+
+      <!-- ───────── Teknik şerit ───────── -->
+      <div class="serit" id="serit" aria-hidden="true">
+        <div class="serit-ic">
+          <span>3.000K</span><span>300 lux</span><span>CRI 90</span><span>EN 12464</span>
+          <span>14,4 W/m</span><span>259,2 W</span><span>10,8 A</span><span>2× 24V 200W</span>
+          <span>%25 güvenlik payı</span><span>IP65</span><span>gerilim düşümü</span>
+          <span>3.000K</span><span>300 lux</span><span>CRI 90</span><span>EN 12464</span>
+          <span>14,4 W/m</span><span>259,2 W</span><span>10,8 A</span><span>2× 24V 200W</span>
+          <span>%25 güvenlik payı</span><span>IP65</span><span>gerilim düşümü</span>
+        </div>
+      </div>
+
+      <!-- ───────── Manifesto ───────── -->
+      <section class="manifesto">
+        <div class="kap">
+          <p class="manifesto-metin belir">
+            Kaç spot? Kaç metre şerit? Hangi adaptör, hangi kablo?
+            <span>Kâğıt kalemle saatler süren hesap, artık
+            <em>birkaç saniye.</em></span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ───────── Nasıl çalışır ───────── -->
+      <section id="nasil" class="bolum">
+        <div class="kap nasil-izgara">
+          <div class="nasil-gorsel belir">
+            <figure class="cerceve">
+              <img src="kare-izgara.webp" alt="Aydix'in mekân analizi: tavan ızgarası, 3000K renk sıcaklığı, 300 lux, CRI 80 ve EN 12464 uygunluğu" width="720" height="1280" loading="lazy" />
+            </figure>
+          </div>
+          <div class="nasil-metin">
+            <p class="ust-etiket belir">NASIL ÇALIŞIR</p>
+            <h2 class="belir">Üç adım. Bir doğru ışık.</h2>
+            <ol class="adimlar">
+              <li class="belir">
+                <span class="adim-no">01</span>
+                <div>
+                  <h3>Fotoğrafla</h3>
+                  <p>Mekândan en fazla 3 fotoğraf. Yapay zekâ mevcut ışığın rengini ve seviyesini tahmin eder; sonuç aralık olarak gösterilir, siz düzeltebilirsiniz.</p>
+                </div>
+              </li>
+              <li class="belir">
+                <span class="adim-no">02</span>
+                <div>
+                  <h3>Ölçüleri gir</h3>
+                  <p>Mekân tipi, metrekare, tavan yüksekliği, istediğiniz atmosfer ve bütçe. Kafe, mağaza, ofis, ev… 13 mekân tipi hazır.</p>
+                </div>
+              </li>
+              <li class="belir">
+                <span class="adim-no">03</span>
+                <div>
+                  <h3>Öneriyi al</h3>
+                  <p>Hedef lux, Kelvin, CRI ve IP; ürün, metraj, adaptör, dimmer ve devre sayısı. Ekonomik, Modern ve Premium senaryolarıyla, gerekçesiyle, tek ekranda.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── Hesap kartı ───────── -->
+      <section id="hesap" class="bolum hesap-bolum">
+        <div class="kap">
+          <div class="bolum-bas orta">
+            <p class="ust-etiket belir">HESAP MOTORU</p>
+            <h2 class="belir">Yapay zekâ yorumlar.<br /><span class="parilti">Rakamları formül verir.</span></h2>
+            <p class="bolum-giris belir">
+              Güç, akım, devre ve adaptör test edilmiş saf formüllerle hesaplanır.
+              Sayı uydurulmaz; her değerin gerekçesi yanında durur.
             </p>
           </div>
 
-          <!-- Telefon: sonuç ekranının sade bir canlandırması -->
-          <div class="telefon" role="img" aria-label="Aydix sonuç ekranı örneği: kafe için 3000K, 300 lux, CRI 90 önerisi">
-            <div class="telefon-ekran">
-              <p class="tel-ust">Sonuç · Kafe · 42 m²</p>
-              <div class="tel-kart tel-sahne">
-                <p class="tel-baslik">Önerilen ışık</p>
-                <div class="tel-degerler">
-                  <div><b>3.000K</b><span>Işık rengi</span></div>
-                  <div><b>300</b><span>lux hedef</span></div>
-                  <div><b>CRI 90</b><span>Renk kalitesi</span></div>
+          <div class="sonuc belir" role="group" aria-label="Örnek sonuç: kafe, 42 metrekare">
+            <p class="sonuc-ust">Sonuç · Kafe · 42 m²</p>
+            <div class="sonuc-izgara">
+              <div class="sonuc-kart sonuc-isik">
+                <p class="kart-baslik">Önerilen ışık</p>
+                <div class="degerler">
+                  <div><b data-say="3000" data-son="K">3.000K</b><span>Işık rengi</span></div>
+                  <div><b data-say="300">300</b><span>lux hedef</span></div>
+                  <div><b data-say="90" data-on="CRI ">CRI 90</b><span>Renk kalitesi</span></div>
                 </div>
-                <div class="tel-kelvin"><i style="left: 12%"></i></div>
+                <div class="sonuc-kelvin" aria-hidden="true"><i></i></div>
+                <p class="olcek-alt" aria-hidden="true"><span>Sıcak</span><span>Gün ışığı</span></p>
               </div>
-              <div class="tel-kart">
-                <p class="tel-baslik koyu">Hesap</p>
-                <ul class="tel-liste">
-                  <li><span>Şerit LED</span><b>18 m · 14,4 W/m</b></li>
-                  <li><span>Toplam güç</span><b>259,2 W</b></li>
-                  <li><span>Akım (24V)</span><b>10,8 A</b></li>
+              <div class="sonuc-kart">
+                <p class="kart-baslik">Hesap</p>
+                <ul class="hesap-liste">
+                  <li><span>Şerit LED</span><b><span data-say="18">18</span> m · <span data-say="14.4" data-ondalik="1">14,4</span> W/m</b></li>
+                  <li><span>Toplam güç</span><b><span data-say="259.2" data-ondalik="1">259,2</span> W</b></li>
+                  <li><span>Akım (24V)</span><b><span data-say="10.8" data-ondalik="1">10,8</span> A</b></li>
                   <li><span>Adaptör</span><b>2× 24V 200W</b></li>
                 </ul>
-                <p class="tel-dipnot">%25 güvenlik payı + gerilim düşümü sınırı</p>
-              </div>
-              <div class="tel-kart tel-sahne tel-oncesonra">
-                <p class="tel-baslik">Nasıl görünecek?</p>
-                <div class="tel-anahtar"><span>Önce</span><span class="aktif">Sonra</span></div>
+                <p class="dipnot">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6z" /><path d="m8.5 12 2.5 2.5 4.5-5" /></svg>
+                  %25 güvenlik payı + gerilim düşümü sınırı
+                </p>
               </div>
             </div>
+            <p class="formul mono">18 m × 14,4 W/m = 259,2 W → 259,2 W ÷ 24 V = 10,8 A</p>
           </div>
         </div>
       </section>
 
-      <!-- Nasıl çalışır -->
-      <section id="nasil" class="bolum">
-        <div class="kap">
-          <p class="ust-baslik">Nasıl çalışır</p>
-          <h2>Üç adımda doğru aydınlatma</h2>
-          <ol class="adimlar">
-            <li>
-              <span class="adim-no">1</span>
-              <h3>Fotoğrafını çek</h3>
-              <p>
-                Mekândan en fazla 3 fotoğraf. Yapay zekâ mevcut ışığın rengini ve
-                seviyesini tahmin eder — sonuç aralık olarak gösterilir, siz
-                düzeltebilirsiniz.
-              </p>
-            </li>
-            <li>
-              <span class="adim-no">2</span>
-              <h3>Ölçüleri gir</h3>
-              <p>
-                Mekân tipi, metrekare, tavan yüksekliği, iç/dış koşul, istediğiniz
-                atmosfer ve bütçe. Kafe, mağaza, ofis, ev… 13 mekân tipi hazır.
-              </p>
-            </li>
-            <li>
-              <span class="adim-no">3</span>
-              <h3>Öneriyi al</h3>
-              <p>
-                Hedef lux, Kelvin, CRI ve IP; ürün, metraj, adaptör, dimmer ve
-                devre sayısı. Hepsi gerekçesiyle, tek ekranda.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- Öncesi / sonrası -->
-      <section class="bolum bolum-zemin">
+      <!-- ───────── Önce / Sonra ───────── -->
+      <section class="bolum">
         <div class="kap iki-sutun">
-          <div>
-            <p class="ust-baslik">Yeni</p>
-            <h2>“Nasıl görünecek?”</h2>
-            <p>
-              Önerilen aydınlatmayı karar vermeden görün. Aydix, kendi
-              fotoğrafınızı önerilen ışık rengi ve armatürlerle yeniden çizer;
-              öncesi ile sonrası arasında geçiş yapıp görseli parmaklarınızla
-              yakınlaştırarak inceleyebilirsiniz.
+          <div class="oncesonra-metin">
+            <p class="ust-etiket belir">NASIL GÖRÜNECEK?</p>
+            <h2 class="belir">Karar vermeden önce görün.</h2>
+            <p class="belir">
+              Aydix, kendi fotoğrafınızı önerilen ışık rengi ve armatürlerle
+              yeniden çizer. Öncesi ile sonrası arasında geçiş yapın, görseli
+              parmaklarınızla yakınlaştırıp inceleyin.
             </p>
-            <p class="kucuk-not">
+            <p class="kucuk-not belir">
               Görsel temsilidir; rakamlar hesap motorundan gelir. Oluşturulan
-              görseller hesabınızda saklanır, analizi sonra açtığınızda da
-              görünür.
+              görseller hesabınızda saklanır, analizi sonra açtığınızda da görünür.
             </p>
           </div>
-          <figure class="oncesonra">
+          <figure class="oncesonra belir">
             <div class="oda" id="oda" style="--konum: 55%">
-              <img
-                class="oda-katman"
-                src="oncesonra-once.webp"
-                alt="Önce: loş, soğuk ve düz ışıkla aydınlatılmış bir restoran"
-                width="1200"
-                height="900"
-                loading="lazy"
-              />
-              <img
-                class="oda-katman oda-sonra"
-                src="oncesonra-sonra.webp"
-                alt="Sonra: aynı restoran sıcak 3000K spot, sarkıt ve gizli LED ışıkla"
-                width="1200"
-                height="900"
-                loading="lazy"
-              />
+              <img class="oda-katman" src="oncesonra-once.webp" alt="Önce: loş, soğuk ve düz ışıkla aydınlatılmış bir restoran" width="1200" height="900" loading="lazy" />
+              <img class="oda-katman oda-sonra" src="oncesonra-sonra.webp" alt="Sonra: aynı restoran sıcak 3000K spot, sarkıt ve gizli LED ışıkla" width="1200" height="900" loading="lazy" />
               <span class="oda-etiket sol">Önce</span>
               <span class="oda-etiket sag">Sonra · 3.000K</span>
-              <div class="oda-cizgi" aria-hidden="true"></div>
+              <div class="oda-cizgi" aria-hidden="true"><span></span></div>
+              <label class="kaydirac">
+                <span class="gizli">Öncesi ile sonrası arasında kaydırın</span>
+                <input id="oda-kaydirac" type="range" min="0" max="100" value="55" />
+              </label>
             </div>
-            <label class="kaydirac">
-              <span class="gizli">Öncesi ile sonrası arasında kaydırın</span>
-              <input id="oda-kaydirac" type="range" min="5" max="95" value="55" />
-            </label>
             <figcaption>
               Temsili karşılaştırma — kaydırarak inceleyin · Fotoğraf:
               <a href="https://unsplash.com/photos/a-large-room-with-tables-and-chairs-nulJA9vxJII" rel="noopener">Glenov Brankovic / Unsplash</a>
@@ -186,65 +261,116 @@
         </div>
       </section>
 
-      <!-- Özellikler -->
+      <!-- ───────── Mekânlar ───────── -->
+      <section class="bolum">
+        <div class="kap">
+          <div class="bolum-bas">
+            <p class="ust-etiket belir">HER MEKÂNA KENDİ IŞIĞI</p>
+            <h2 class="belir">Kafede sıcaklık, mağazada netlik.</h2>
+          </div>
+          <div class="mekanlar">
+            <article class="mekan belir">
+              <img src="kare-kafe.webp" alt="Sıcak sarkıt lambalı, güneş alan bir kafe" width="720" height="930" loading="lazy" />
+              <div class="mekan-alt">
+                <h3>Kafe</h3>
+                <p class="mono">3.000K · 200–350 lux</p>
+              </div>
+            </article>
+            <article class="mekan belir">
+              <img src="kare-magaza.webp" alt="Ray spotlarla aydınlatılmış bir giyim mağazası" width="720" height="930" loading="lazy" />
+              <div class="mekan-alt">
+                <h3>Mağaza</h3>
+                <p class="mono">4.000K · 700 lux · CRI 90</p>
+              </div>
+            </article>
+            <article class="mekan belir">
+              <img src="kare-salon.webp" alt="Büyük küre sarkıtlı, yüksek tavanlı bir oturma odası" width="720" height="930" loading="lazy" />
+              <div class="mekan-alt">
+                <h3>Ev / Salon</h3>
+                <p class="mono">3.000K · 150–300 lux</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── Özellikler ───────── -->
       <section id="ozellikler" class="bolum">
         <div class="kap">
-          <p class="ust-baslik">Özellikler</p>
-          <h2>Ustanın hesabı, tasarımcının gözü</h2>
+          <div class="bolum-bas">
+            <p class="ust-etiket belir">ÖZELLİKLER</p>
+            <h2 class="belir">Ustanın hesabı, tasarımcının gözü.</h2>
+          </div>
           <div class="ozellik-izgara">
-            <article class="ozellik">
+            <article class="ozellik belir">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
               <h3>Fotoğraftan ışık analizi</h3>
               <p>Mevcut ışığın renk sıcaklığı ve seviyesi tahmin edilir; yetersiz noktalar işaretlenir.</p>
             </article>
-            <article class="ozellik">
-              <h3>Hesap motoru, tahmin değil</h3>
-              <p>
-                Güç, akım, devre ve adaptör saf formüllerle hesaplanır:
-                <span class="mono">18 m × 14,4 W/m = 259,2 W · 10,8 A</span>.
-                Yapay zekâ sayı uydurmaz.
-              </p>
-            </article>
-            <article class="ozellik">
+            <article class="ozellik belir">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6z" /></svg>
               <h3>Ürün + adaptör + voltaj</h3>
-              <p>5V, 12V ya da 24V seçimi; gerilim düşümüne göre besleme noktaları ve %25 güvenlik paylı adaptör.</p>
+              <p>5V, 12V ya da 24V; gerilim düşümüne göre besleme noktaları ve %25 güvenlik paylı adaptör.</p>
             </article>
-            <article class="ozellik">
+            <article class="ozellik belir">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V9m5.3 9V5m5.4 13v-6M20 18V7" /></svg>
+              <h3>Ekonomik · Modern · Premium</h3>
+              <p>Aynı ihtiyaç için üç senaryo; bütçeye ve tarza göre ürün ve toplam tutar yan yana.</p>
+            </article>
+            <article class="ozellik belir">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg>
               <h3>Sohbetle düzenle</h3>
               <p>“Spot istemiyorum”, “sadece sarkıt olsun” deyin; ihtiyaç sabit kalır, ürün seçimi değişir.</p>
             </article>
-            <article class="ozellik">
+            <article class="ozellik belir">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 13h6m-6 4h6" /></svg>
               <h3>Logolu PDF teklif</h3>
               <p>Kalemler, metrajlar ve toplam tutarla müşterinize hazır teklif — kendi işletme logonuzla.</p>
             </article>
-            <article class="ozellik">
-              <h3>Misafir olarak başla</h3>
-              <p>Hesap açmadan analiz yapın. Görsel önizleme için ücretsiz hesap yeter; geçmişiniz hesabınıza taşınır.</p>
+            <article class="ozellik belir">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z" /></svg>
+              <h3>Projeler ve karşılaştırma</h3>
+              <p>Analizleri projelerde toplayın, aynı projedeki iki öneriyi yan yana karşılaştırın.</p>
+            </article>
+            <article class="ozellik belir">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 16 5-5 4 4 3-3 6 6" /></svg>
+              <h3>Görsel paketi</h3>
+              <p>“Nasıl görünecek?” görsellerine ek ihtiyaç olduğunda tek seferlik görsel paketi.</p>
+            </article>
+            <article class="ozellik belir">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9S14.5 18.4 12 21c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z" /></svg>
+              <h3>Türkçe ve İngilizce</h3>
+              <p>Arayüz iki dilde; misafir olarak hesap açmadan hemen analize başlayın.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Kimler için -->
-      <section class="bolum bolum-zemin">
+      <!-- ───────── Kimler için ───────── -->
+      <section class="bolum kimler-bolum">
         <div class="kap">
-          <p class="ust-baslik">Kimler için</p>
-          <h2>Sahada da, masada da</h2>
+          <div class="bolum-bas">
+            <p class="ust-etiket belir">KİMLER İÇİN</p>
+            <h2 class="belir">Sahada da, masada da.</h2>
+          </div>
           <div class="kimler">
-            <div><b>Elektrikçiler ve ustalar</b><span>Metraj, adaptör ve devre hesabı sahada, saniyeler içinde.</span></div>
-            <div><b>Mimarlar ve iç mimarlar</b><span>Atmosfere uygun Kelvin ve CRI; müşteriye öncesi/sonrası.</span></div>
-            <div><b>Mağaza ve kafe sahipleri</b><span>Ürünü doğru gösteren, göz yormayan ışık.</span></div>
-            <div><b>Evini yenileyenler</b><span>Salon, mutfak, banyo için doğru ışık ve IP sınıfı.</span></div>
+            <div class="belir"><b>Elektrikçiler ve ustalar</b><span>Metraj, adaptör ve devre hesabı sahada, saniyeler içinde.</span></div>
+            <div class="belir"><b>Mimarlar ve iç mimarlar</b><span>Atmosfere uygun Kelvin ve CRI; müşteriye öncesi/sonrası.</span></div>
+            <div class="belir"><b>Mağaza ve kafe sahipleri</b><span>Ürünü doğru gösteren, göz yormayan ışık.</span></div>
+            <div class="belir"><b>Evini yenileyenler</b><span>Salon, mutfak, banyo için doğru ışık ve IP sınıfı.</span></div>
           </div>
         </div>
       </section>
 
-      <!-- Planlar -->
+      <!-- ───────── Planlar ───────── -->
       <section id="planlar" class="bolum">
         <div class="kap">
-          <p class="ust-baslik">Planlar</p>
-          <h2>Ücretsiz başlayın</h2>
+          <div class="bolum-bas orta">
+            <p class="ust-etiket belir">PLANLAR</p>
+            <h2 class="belir">Ücretsiz başlayın.</h2>
+          </div>
           <div class="planlar">
-            <article class="plan">
+            <article class="plan belir">
               <h3>Ücretsiz</h3>
               <ul>
                 <li>Ayda 3 analiz</li>
@@ -253,7 +379,7 @@
                 <li>1 “Nasıl görünecek?” denemesi</li>
               </ul>
             </article>
-            <article class="plan plan-one">
+            <article class="plan plan-one belir">
               <p class="plan-rozet">Önerilen</p>
               <h3>Pro</h3>
               <ul>
@@ -273,27 +399,37 @@
         </div>
       </section>
 
-      <!-- İndir -->
-      <section id="indir" class="sahne indir">
+      <!-- ───────── İndir ───────── -->
+      <section id="indir" class="indir">
+        <div class="indir-isik" aria-hidden="true"></div>
         <div class="kap indir-ic">
-          <h2>Hemen indir</h2>
+          <!-- Uygulama ikonu + etrafında dönen, parlayan amber şerit -->
+          <div class="indir-logo belir">
+            <span class="halka-isik" aria-hidden="true"></span>
+            <span class="halka" aria-hidden="true"></span>
+            <img src="uygulama-ikonu.webp" alt="Aydix uygulama ikonu" width="480" height="480" loading="lazy" />
+          </div>
+          <h2 class="belir">Hemen indir</h2>
+          <p class="belir">Işığı doğru planlayın.</p>
           <!-- Resmî rozetler değiştirilmeden kullanılır (Apple / Google kuralı) -->
-          <div class="rozetler">
+          <div class="rozetler belir">
             <a href="https://play.google.com/store/apps/details?id=com.aydix.app" rel="noopener">
               <img src="google-play-rozet.png" alt="Google Play'den indirin" width="145" height="56" />
             </a>
             <a href="https://apps.apple.com/tr/app/id6798799554" rel="noopener">
-              <img src="app-store-rozet.svg" alt="App Store'dan indirin" width="212" height="56" />
+              <img src="app-store-rozet.svg" alt="App Store'dan indirin" width="159" height="42" />
             </a>
           </div>
         </div>
       </section>
 
-      <!-- SSS -->
+      <!-- ───────── SSS ───────── -->
       <section id="sss" class="bolum">
         <div class="kap dar">
-          <p class="ust-baslik">SSS</p>
-          <h2>Sık sorulanlar</h2>
+          <div class="bolum-bas orta">
+            <p class="ust-etiket">SSS</p>
+            <h2>Sık sorulanlar</h2>
+          </div>
           <details>
             <summary>Fotoğraflarım saklanıyor mu?</summary>
             <p>
@@ -359,18 +495,16 @@
       <p class="kap telif">© 2026 Aydix</p>
     </footer>
 
-    <script>
-      // Öncesi/sonrası kaydıracı — yalnız görsel canlandırma
-      (function () {
-        var oda = document.getElementById('oda');
-        var kaydirac = document.getElementById('oda-kaydirac');
-        if (!oda || !kaydirac) return;
-        var guncelle = function () {
-          oda.style.setProperty('--konum', kaydirac.value + '%');
-        };
-        kaydirac.addEventListener('input', guncelle);
-        guncelle();
-      })();
-    </script>
+    <!-- Sinema modu: film sesli, kontrollü -->
+    <dialog class="sinema" id="sinema" aria-label="Aydix tanıtım filmi">
+      <div class="sinema-ic">
+        <video id="sinema-video" src="aydix-tanitim.mp4" poster="kare-izgara.webp" controls playsinline preload="none"></video>
+        <button class="sinema-kapat" type="button" data-film-kapat aria-label="Filmi kapat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+    </dialog>
+
+    <script src="site.js" defer></script>
   </body>
 </html>
